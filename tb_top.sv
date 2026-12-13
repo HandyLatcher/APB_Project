@@ -93,6 +93,7 @@ module tb_top;
         drv.drive(tr); */
 
         
+        wait(sb!= null && sb.checked_count == 10); // Wait until all transactions are checked
         $finish;
     end
 

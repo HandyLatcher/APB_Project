@@ -1,7 +1,7 @@
 class apb_driver; 
 
     virtual apb_if.driver vif;
-    mailbox #(apb_transactiono) gen_apb_tr_mailbox;
+    mailbox #(apb_transaction) gen_apb_tr_mailbox;
 
     function new(virtual apb_if.driver vif, mailbox #(apb_transaction) gen_apb_tr_mailbox);
         this.vif = vif;
@@ -24,7 +24,7 @@ class apb_driver;
     // Second task for setup and access
 
     task drive(apb_transaction tr);
-        
+       
         @(negedge vif.PCLK);    //setup phase 
         vif.PADDR   = tr.addr;
         vif.PWRITE  = tr.write;
@@ -47,7 +47,7 @@ class apb_driver;
    
     endtask 
 
-    task run()
+    task run();
         
         apb_transaction tr;
         forever begin

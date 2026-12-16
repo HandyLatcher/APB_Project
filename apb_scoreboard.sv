@@ -5,10 +5,10 @@ class apb_scoreboard;
     int checked_count;
 
     virtual apb_if.monitor vif; // cant be driver because we are monitoring the signals from the DUT and not driving them
-    mailbox #(apb_transaction) apb_tr_mailbox;
+    mailbox #(apb_transaction) mon_apb_tr_mailbox;
 
-    function new(mailbox #(apb_transaction) apb_tr_mailbox, virtual apb_if.monitor vif);
-        this.apb_tr_mailbox = apb_tr_mailbox;
+    function new(mailbox #(apb_transaction) mon_apb_tr_mailbox, virtual apb_if.monitor vif);
+        this.mon_apb_tr_mailbox = mon_apb_tr_mailbox;
         this.vif = vif;
     endfunction
 
@@ -21,7 +21,7 @@ class apb_scoreboard;
         fork
             begin: check_transactions
                 forever begin
-                    apb_tr_mailbox.get(received);
+                    mon_apb_tr_mailbox.get(received);
 
                     addr_valid = (received.addr == 32'h00 || received.addr == 32'h04 
                                 || received.addr == 32'h08 

@@ -1,11 +1,13 @@
 class apb_monitor;
 
     virtual apb_if.monitor vif;
-    mailbox #(apb_transaction) apb_tr_mailbox;
-    
-    function new(virtual apb_if.monitor vif, mailbox #(apb_transaction) apb_tr_mailbox);
+    mailbox #(apb_transaction) mon_apb_tr_mailbox;
+    mailbox #(apb_transaction) cov_apb_tr_mailbox;
+
+    function new(virtual apb_if.monitor vif, mailbox #(apb_transaction) mon_apb_tr_mailbox, mailbox #(apb_transaction) cov_apb_tr_mailbox);
         this.vif = vif;
-        this.apb_tr_mailbox = apb_tr_mailbox;
+        this.mon_apb_tr_mailbox = mon_apb_tr_mailbox;
+        this.cov_apb_tr_mailbox = cov_apb_tr_mailbox;
     endfunction  
 
     task run();
@@ -29,7 +31,8 @@ class apb_monitor;
                 observed.addr, observed.write, observed.wdata,
                 observed.strb, observed.rdata, observed.slverr);
 
-                apb_tr_mailbox.put(observed);
+                mon_apb_tr_mailbox.put(observed);
+                cov_apb_tr_mailbox.put(observed);
             end
         end
     endtask

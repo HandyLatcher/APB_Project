@@ -27,10 +27,12 @@ module tb_top;
     apb_driver drv;
     apb_transaction tr;
     apb_generator gen;
-    mailbox #(apb_transaction) apb_tr_mailbox = new();
-    mailbox #(apb_transaction) gen_apb_tr_mailbox = new();
+    mailbox #(apb_transaction) mon_apb_tr_mailbox = new();   //Monitor → scoreboard: completed transfers to check
+    mailbox #(apb_transaction) gen_apb_tr_mailbox = new();  //Generator → driver: requests to send
+    mailbox #(apb_transaction) cov_apb_tr_mailbox = new();  //Monitor → coverage: completed transfers to count
     apb_monitor mon;
     apb_scoreboard sb;
+    apb_coverage cov;
     
     initial begin
         $dumpfile("apb_wave.vcd");
@@ -39,14 +41,15 @@ module tb_top;
         drv = new(intf,gen_apb_tr_mailbox);
         drv.init();
         gen = new(gen_apb_tr_mailbox);
-        mon = new(intf,apb_tr_mailbox);
-        sb = new(apb_tr_mailbox, intf);
-
+        mon = new(intf,mon_apb_tr_mailbox, cov_apb_tr_mailbox);
+        sb  = new(mon_apb_tr_mailbox, intf);
+        cov = new(cov_apb_tr_mailbox);
+        
         fork       
                 mon.run();
                 sb.run();
-                drv.run();
-                
+                drv.run();  
+                cov.run();          
         join_none
         
         @(negedge PCLK); //negedge used so dut and reset can avoid race, dut might capture reset as 1 or 0 at same posedge

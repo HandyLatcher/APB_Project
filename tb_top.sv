@@ -6,6 +6,7 @@ module tb_top;
 
     apb_if intf(.PCLK(PCLK), .PRESETn(PRESETn));
     apb_reg_bank dut(intf);
+    apb_assertion assertions(intf);
 
     // Capture class-driven interface signals for Verilator VCD tracing.
     logic [31:0] trace_PADDR, trace_PWDATA;

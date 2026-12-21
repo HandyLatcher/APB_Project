@@ -26,12 +26,12 @@ class apb_driver;
     task drive(apb_transaction tr);
        
         @(negedge vif.PCLK);    //setup phase 
-        vif.PADDR   = tr.addr;
-        vif.PWRITE  = tr.write;
-        vif.PWDATA  = tr.wdata;
-        vif.PSTRB   = tr.strb; //just like masking, in register u don't want to write all the bytes, so you can mask it with strb
-        vif.PSEL    = 1;       
-        vif.PENABLE = 0;
+        vif.PADDR    = tr.addr;
+        vif.PWRITE   = tr.write;
+        vif.PWDATA   = tr.wdata;
+        vif.PSTRB    = tr.strb; //just like masking, in register u don't want to write all the bytes, so you can mask it with strb
+        vif.PSEL     = 1;       
+        vif.PENABLE  = 0;
         vif.PPROT    = tr.prot;
 
         @(negedge vif.PCLK); //Access phase, negative edge of clock is taken so that the slave can sample the address and data at next positive edge

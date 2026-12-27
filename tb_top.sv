@@ -136,11 +136,33 @@ module tb_top;
         tr.prot  = 3'b000;
         env.gen.gen_apb_tr_mailbox.put(tr);
 
+        tr       = new();
+        tr.addr  = 32'h10;
+        tr.write = 1'b1;
+        tr.wdata = 32'hAABBCCDD;
+        tr.strb  = 4'b1111;
+        tr.prot  = 3'b000;
+        env.gen.gen_apb_tr_mailbox.put(tr);
+
+        tr       = new();
+        tr.addr  = 32'h10;
+        tr.write = 1'b0;
+        tr.wdata = 32'hAABBCCDD;
+        tr.strb  = 4'b0000;
+        tr.prot  = 3'b000;
+        env.gen.gen_apb_tr_mailbox.put(tr);
+
+        for (int i = 0; i < 4; i++) begin
+            tr = new();
+            tr.addr  = i * 4;
+            tr.write = 1'b0;
+            tr.wdata = 32'h0;
+            tr.strb  = 4'b0000;
+            tr.prot  = 3'b000;
+            env.gen.gen_apb_tr_mailbox.put(tr);
+        end
         
-
-
-        wait (env != null && env.sb != null && env.sb.checked_count == 208);    
-        //env.gen.run(10);
+        wait (env != null && env.sb != null && env.sb.checked_count == 214);    
 
         $finish;
     end
